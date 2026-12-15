@@ -37,6 +37,7 @@ jobs:
             --exclude='.github' \
             --exclude='_site' \
             --exclude='tools' \
+            --exclude='CLAUDE.md' \
             ./ _site/
           python tools/apply_jbm_21.py
           python tools/apply_estimator.py
