@@ -11,43 +11,36 @@ Instrucciones permanentes para trabajar en este repositorio. Todo el contenido d
 - **Agenda:** https://calendar.app.google/h7XwWw9xizAmMNz38
 - **Google Analytics 4:** `G-P9FECXB3LV` (etiqueta en cada HTML + eventos en `assets/js/analytics.js`).
 
-## Cómo se publica (leer antes de tocar código)
+## Cómo se publica
 
-El sitio publicado **no es** el `index.html` del repositorio tal cual. El workflow `.github/workflows/publicar-sitio.yml` (en cada push a `main`):
+El sitio es HTML/CSS/JS estático: **lo que está en el repositorio es lo que se publica.** El workflow `.github/workflows/publicar-sitio.yml` (en cada push a `main`):
 
-1. Copia el repositorio a `_site/` (excluye `.git`, `.github`, `_site`, `tools`, `CLAUDE.md`).
-2. Ejecuta, en este orden, scripts que **reescriben `_site/index.html`**:
-   1. `tools/apply_jbm_21.py` — añade CSS «JBM 2.1», enlaza `portfolio-editorial.css`, convierte «Proyectos» en «Portafolio». Su mapa y sus enlaces de pie de página ya **no se aplican** (sus marcadores no existen o la sección se borra después).
-   2. `tools/apply_estimator.py` — **elimina** las secciones Preguntas frecuentes (`#preguntas`), Opiniones (`#opiniones`, que contiene el mapa de Google) y el Estimador, y los enlaces del menú «Opiniones» y «Estudio».
-   3. `tools/apply_services.py` — hoy no hace nada (su texto objetivo ya no coincide).
-   4. `tools/apply_refinement.py` — enlaza `refinement.css`, **reemplaza** el menú y la sección Servicios completa, elimina «Por qué JBM», `#construccion` y el CTA «Tu proyecto», renumera secciones.
-   5. `tools/apply_founder.py` — enlaza `founder.css` y **reemplaza** la sección `#estudio` completa.
-3. Un bloque Python en línea fija `<title>`, favicon, versiones de caché `?v=` y agrega `analytics.js` a todas las páginas.
+1. Copia el repositorio a `_site/` (excluye `.git`, `.github`, `.gitignore`, `.DS_Store`, `_site`, `CLAUDE.md`).
+2. Añade `?v=<commit>` a `assets/css/site.css`, `assets/js/site.js` y `assets/js/analytics.js` en todas las páginas, para que los navegadores descarguen la versión nueva.
+3. Publica `_site/` en GitHub Pages.
 
-**Consecuencias prácticas:**
-- Editar en `index.html` el menú, Servicios o El estudio **no tiene efecto**: los scripts los sobrescriben. Hay que cambiar el script correspondiente (o retirar esa transformación y llevar el contenido final a `index.html`).
-- Las secciones eliminadas por los scripts siguen en `index.html` como código fuente; no borrarlas sin autorización del cliente.
-- `casa-gh.html`, `casa-baeza.html` y `404.html` solo reciben la etiqueta de `analytics.js`.
+Hasta diciembre de 2026 existían scripts en `tools/apply_*.py` que reescribían la portada al publicar (eliminaban y reemplazaban secciones). Se retiraron al consolidar el contenido final en los HTML; siguen en el historial de Git. **No reintroducir transformaciones del HTML en el workflow.** Si una sección cambia, se edita directamente en su archivo.
+
+Las partes comunes (encabezado, menú, pie, WhatsApp, barra móvil, visor) se repiten en `index.html`, `casa-gh.html` y `casa-baeza.html`: al cambiar una, cambiarla en las tres. `404.html` usa rutas absolutas (`/assets/...`) porque se sirve en cualquier URL.
 
 ### Reproducir la compilación localmente (obligatorio antes de un PR)
 
 ```bash
 rm -rf _site && mkdir _site
-tar --exclude=.git --exclude=.github --exclude=_site --exclude=tools --exclude=CLAUDE.md -cf - . | tar -xf - -C _site
-for s in apply_jbm_21 apply_estimator apply_services apply_refinement apply_founder; do python3 tools/$s.py; done
+tar --exclude=.git --exclude=.github --exclude=.gitignore --exclude=.DS_Store --exclude=_site --exclude=CLAUDE.md -cf - . | tar -xf - -C _site
 python3 -m http.server 8765 -d _site   # revisar en http://localhost:8765
 ```
 
-(El workflow usa `rsync`; `tar` produce lo mismo cuando `rsync` no está instalado.) No subir `_site/` al repositorio.
+(El workflow usa `rsync`; `tar` produce lo mismo cuando no está instalado.) `_site/` está en `.gitignore`.
 
 ### Pruebas mínimas antes de pedir publicación
 
-No existe una suite de pruebas automatizada. Verificar sobre `_site/`:
-- Todas las referencias locales (`src`, `href`, `poster`, `data-image`) existen.
-- Sin errores de consola en `index.html`, `casa-gh.html`, `casa-baeza.html` (Playwright, iPhone 13 y 1440 px).
-- Sin desbordamiento horizontal en iPhone (`scrollWidth == innerWidth`).
-- Menú móvil, lightbox de galerías, formulario → WhatsApp, botones de agenda y WhatsApp funcionan.
-- Los scripts de `tools/` siguen encontrando sus marcadores (si un `replace` deja de coincidir, falla en silencio).
+No existe una suite de pruebas automatizada. Verificar sobre `_site/` con Playwright (iPhone 13, 900 px y 1440 px):
+- Todas las referencias locales (`src`, `href`, `data-image`) existen y todas las `<img>` tienen `width`/`height`.
+- JSON-LD válido (`json.loads`).
+- Sin errores de consola ni respuestas 4xx.
+- Sin desbordamiento horizontal (`scrollWidth == innerWidth`).
+- Menú móvil (abrir, navegar, cerrar), visor de galería (abrir, flechas, Escape), formulario → WhatsApp, enlaces de agenda, WhatsApp y redes.
 
 ## Reglas de trabajo
 
@@ -56,7 +49,7 @@ No existe una suite de pruebas automatizada. Verificar sobre `_site/`:
 3. Conservar el historial de Git (sin `push --force` sobre ramas compartidas, sin reescribir `main`).
 4. No cambiar dominio, hosting ni tecnología (HTML/CSS/JS estáticos + scripts Python) sin justificación técnica aprobada.
 5. No inventar proyectos, testimonios, reseñas, precios, cifras ni datos de la empresa. Solo usar información proporcionada por el cliente.
-6. No eliminar fotografías, videos ni recursos existentes. No eliminar funcionalidades (portafolio, páginas de proyecto, servicios, formulario, WhatsApp, agenda, mapa, opiniones, redes, Analytics, SEO) sin autorización.
+6. No eliminar fotografías, videos ni recursos existentes. No eliminar funcionalidades (portafolio, páginas de proyecto, servicios, formulario, WhatsApp, agenda, redes, Analytics, SEO) sin autorización. Opiniones, mapa de Google y preguntas frecuentes se retiraron por decisión del cliente (diciembre de 2026).
 7. No añadir dependencias, frameworks ni herramientas de compilación innecesarias.
 8. Prioridad móvil, en especial iPhone/Safari (`svh`, `playsinline`, campos de formulario ≥ 16 px, zonas táctiles ≥ 44 px, áreas seguras).
 9. Mantener el SEO existente: `title`, `description`, `canonical`, Open Graph, JSON-LD `Architect`, `sitemap.xml`, `robots.txt`. Actualizar `sitemap.xml` al añadir páginas.
@@ -66,28 +59,32 @@ No existe una suite de pruebas automatizada. Verificar sobre `_site/`:
 
 ## Dirección creativa
 
-Despacho premium con imagen internacional: minimalismo arquitectónico, diseño editorial, fotografía a gran formato, tipografía refinada (actual: *Italiana* para titulares, *DM Sans* para texto), espacio negativo amplio, composiciones asimétricas cuando convenga, animaciones discretas, protagonismo de los proyectos.
+Despacho premium con imagen internacional: minimalismo arquitectónico, diseño editorial, fotografía a gran formato, tipografía refinada (ver «Diseño actual»), espacio negativo amplio, composiciones asimétricas cuando convenga, animaciones discretas, protagonismo de los proyectos.
 
-- **Paleta:** negro mate (`--ink #11110f`), blanco cálido (`--paper #f3f0e9`), beige/arena (`--soft #ded8cc`), greige, gris piedra, nogal natural; acento actual `--accent #b99b67`.
+- **Paleta:** negro mate `--ink #141412`, blanco cálido `--paper #f4f1ea`, arena `--sand #e8e1d4`, greige `--greige #cdc5b7`, gris piedra `--stone #7d786f`, nogal natural `--walnut #6e523c`.
 - **Materialidad de referencia:** travertino, piedra natural, nogal americano, roble, concreto aparente, microcemento, acero negro mate, cristal extraclaro.
 - Evitar: aspecto de plantilla genérica, de constructora convencional o de sitio generado automáticamente (gradientes llamativos, iconografía de stock, textos de relleno).
 
+## Diseño actual
+
+- **Tipografías** (autoalojadas en `assets/fonts/`, licencia SIL OFL): *Cormorant Garamond* 300–600 con itálica para titulares; *Manrope* 300–600 para texto, etiquetas y botones.
+- **Composición:** retícula de 12 columnas, portada y páginas de proyecto en formato dividido (texto + foto vertical). **Todas las fotografías son verticales**: diseñar para formato vertical, nunca recortarlas a bandas horizontales.
+- **Móvil:** menú a pantalla completa con redes; barra inferior WhatsApp/Agendar cita (aparece al desplazarse); el botón flotante de WhatsApp es solo para escritorio.
+- Los colores están en variables CSS al inicio de `assets/css/site.css`.
+
 ## Mapa del repositorio
 
-| Ruta | Estado |
+| Ruta | Contenido |
 |---|---|
-| `index.html` | Fuente de la portada (transformada al publicar, ver arriba). |
-| `casa-gh.html`, `casa-baeza.html` | Páginas de proyecto con galería/lightbox. |
-| `404.html` | Página de error (sin `analytics.js` en fuente; se añade al publicar). |
-| `assets/css/site.css` | Estilos base. |
-| `assets/css/portfolio-editorial.css`, `refinement.css`, `founder.css` | Capas inyectadas por los scripts. `refinement.css` aún contiene estilos de `.construction-feature`, sección que ya no se publica. |
-| `assets/js/site.js` | Menú, revelado, parallax, lightbox, formulario → WhatsApp. |
-| `assets/js/analytics.js` | Eventos GA4 (WhatsApp, agenda, proyectos, formulario, cómo llegar). |
-| `assets/images/` | Imágenes WebP + logotipos PNG. |
-| `tools/apply_*.py` | Transformaciones de publicación. |
-| `sitemap.xml`, `robots.txt`, `site.webmanifest` | SEO / PWA (el manifiesto no tiene iconos y no está enlazado). |
+| `index.html` | Portada: inicio, enfoque, portafolio, estudio, servicios (9 en 3 grupos), proceso, cita, contacto. |
+| `casa-gh.html`, `casa-baeza.html` | Páginas de proyecto con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
+| `404.html` | Página de error con rutas absolutas. |
+| `assets/css/site.css` | Hoja de estilos única, organizada por secciones numeradas. |
+| `assets/js/site.js` | Encabezado, menú, aparición, visor, formulario → WhatsApp. |
+| `assets/js/analytics.js` | Eventos GA4: WhatsApp, agenda, proyectos, redes, teléfono, correo, formulario. |
+| `assets/fonts/` | Tipografías WOFF2 (subconjunto latino). |
+| `assets/images/` | Fotografías WebP + logotipos PNG. Varios nombres no describen la foto (p. ej. `casa-baeza-18-fachada-noche.webp` es un muro de TV; `hero.webp` es la fachada nocturna de CASA BAEZA): fiarse del contenido, no del nombre. |
+| `sitemap.xml`, `robots.txt`, `site.webmanifest` | SEO / PWA. |
 | `.github/workflows/publicar-sitio.yml` | Publicación a GitHub Pages. |
-| `.github/workflows/actualizar-identidad-navegador.yml` | Obsoleto: solo se dispara al editarse a sí mismo y sus cambios ya están en `index.html`. |
-| `LEEME.txt`, `.DS_Store` | Restos; `LEEME.txt` se publica en el sitio. |
 
 Ramas remotas pendientes: `casa-olivo` y `casa-olivo-20261211` contienen recursos de **CASA OLIVO** en base64, incompletos (subida «2/10»). No publicar ese proyecto sin que el cliente entregue el material completo y los datos verificados.
