@@ -273,6 +273,12 @@ figure{margin:0}
   *{transition-duration:.01ms!important}
 }
 
+/* 19. Parallax con GSAP (solo cuando assets/js/parallax.js está activo) */
+.gsap-on .hero-media,.gsap-on .project-media,.gsap-on .studio-media,.gsap-on .quote-grid figure,.gsap-on .gallery .zoom,.gsap-on .process-grid .zoom{will-change:clip-path}
+.gsap-on .hero-media img,.gsap-on .project-media img,.gsap-on .studio-media img,.gsap-on .quote-grid figure img,.gsap-on .gallery .zoom img,.gsap-on .process-grid .zoom img{will-change:transform;transition:none}
+.gsap-on .project-card:hover .project-media img,.gsap-on .zoom:hover img{transform:none}
+.gsap-on .studio-media.reveal,.gsap-on .quote-grid figure.reveal,.gsap-on .gallery figure.reveal,.gsap-on .process-grid figure.reveal{opacity:1;transform:none;transition:none}
+
 /* Página 404 */
 .notfound{min-height:100svh;display:grid;align-content:center;gap:2rem}
 

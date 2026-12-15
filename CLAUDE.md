@@ -71,6 +71,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 - **Composición:** retícula de 12 columnas, portada y páginas de proyecto en formato dividido (texto + foto vertical). **Todas las fotografías son verticales**: diseñar para formato vertical, nunca recortarlas a bandas horizontales.
 - **Móvil:** menú a pantalla completa con redes; barra inferior WhatsApp/Agendar cita (aparece al desplazarse); el botón flotante de WhatsApp es solo para escritorio.
 - Los colores están en variables CSS al inicio de `assets/css/site.css`.
+- **Parallax:** `assets/js/parallax.js` usa GSAP + ScrollTrigger (autoalojados en `assets/js/vendor/`, versión en el nombre del archivo; licencia estándar gratuita de GSAP). Las fotos se expanden con `clip-path` al entrar y se desplazan dentro de su marco. Es mejora progresiva: sin GSAP o con «reducir movimiento» activado, el sitio se ve completo y estático. Al actualizar GSAP, cambiar el nombre del archivo y las etiquetas `<script>` de las tres páginas. La escala final de cada foto debe ser ≥ 1 + 2 × desplazamiento para no mostrar bordes.
 
 ## Mapa del repositorio
 
@@ -81,6 +82,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | `404.html` | Página de error con rutas absolutas. |
 | `assets/css/site.css` | Hoja de estilos única, organizada por secciones numeradas. |
 | `assets/js/site.js` | Encabezado, menú, aparición, visor, formulario → WhatsApp. |
+| `assets/js/parallax.js`, `assets/js/vendor/` | Efecto parallax/expansión de imágenes (GSAP 3.15.1 + ScrollTrigger). |
 | `assets/js/analytics.js` | Eventos GA4: WhatsApp, agenda, proyectos, redes, teléfono, correo, formulario. |
 | `assets/fonts/` | Tipografías WOFF2 (subconjunto latino). |
 | `assets/images/` | Fotografías WebP + logotipos PNG. Varios nombres no describen la foto (p. ej. `casa-baeza-18-fachada-noche.webp` es un muro de TV; `hero.webp` es la fachada nocturna de CASA BAEZA): fiarse del contenido, no del nombre. |

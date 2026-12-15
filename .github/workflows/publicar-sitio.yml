@@ -47,7 +47,7 @@ jobs:
           version = os.environ.get('GITHUB_SHA', 'jbm')[:10]
           for page in Path('_site').glob('*.html'):
               html = page.read_text(encoding='utf-8')
-              for asset in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/analytics.js'):
+              for asset in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/analytics.js', 'assets/js/parallax.js'):
                   html = html.replace(f'{asset}"', f'{asset}?v={version}"')
               page.write_text(html, encoding='utf-8')
           PY
