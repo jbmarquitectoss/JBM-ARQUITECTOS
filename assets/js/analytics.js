@@ -38,8 +38,14 @@
       track("project_open",{...params,project_name:"Casa GH"});
     }else if(href.includes("casa-baeza.html")){
       track("project_open",{...params,project_name:"Casa Baeza"});
-    }else if(href.includes("maps.app.goo.gl")||/cómo llegar/i.test(text)){
-      track("directions_click",params);
+    }else if(/instagram\.com|facebook\.com|tiktok\.com/.test(href)){
+      track("social_click",{...params,network:(href.match(/instagram|facebook|tiktok/)||["otra"])[0]});
+    }else if(href.startsWith("tel:")){
+      track("phone_click",params);
+      trackLead("phone",params);
+    }else if(href.startsWith("mailto:")){
+      track("email_click",params);
+      trackLead("email",params);
     }
   });
 

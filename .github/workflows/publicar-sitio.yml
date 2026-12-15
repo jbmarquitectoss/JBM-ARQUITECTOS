@@ -32,50 +32,24 @@ jobs:
       - name: Preparar sitio
         run: |
           mkdir -p _site
-          rsync -av \
+          rsync -a \
             --exclude='.git' \
             --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='.DS_Store' \
             --exclude='_site' \
-            --exclude='tools' \
+            --exclude='CLAUDE.md' \
             ./ _site/
-          python tools/apply_jbm_21.py
-          python tools/apply_estimator.py
-          python tools/apply_services.py
-          python tools/apply_refinement.py
-          python tools/apply_founder.py
+          # Versión de caché: obliga a los navegadores a descargar CSS/JS nuevos tras cada publicación.
           python3 - <<'PY'
           from pathlib import Path
           import os
-
           version = os.environ.get('GITHUB_SHA', 'jbm')[:10]
-
-          p = Path('_site/index.html')
-          s = p.read_text(encoding='utf-8')
-          s = s.replace(
-              '<title>JBM ARQUITECTOS | Arquitectura e interiorismo en Guanajuato</title>',
-              '<title>JBM ARQUITECTOS | Arquitectura contemporánea</title>'
-          )
-          s = s.replace(
-              'href="favicon-jbm.svg" rel="icon" type="image/svg+xml"',
-              'href="favicon-jbm.svg?v=20260804-3" rel="icon" type="image/svg+xml" sizes="any"'
-          )
-          s = s.replace(
-              'href="favicon.png" rel="icon"',
-              'href="favicon-jbm.svg?v=20260804-3" rel="icon" type="image/svg+xml" sizes="any"'
-          )
-          s = s.replace('assets/css/estimador.css', f'assets/css/estimador.css?v={version}')
-          s = s.replace('assets/js/estimador.js', f'assets/js/estimador.js?v={version}')
-          s = s.replace('assets/css/refinement.css', f'assets/css/refinement.css?v={version}')
-          s = s.replace('assets/css/founder.css', f'assets/css/founder.css?v={version}')
-          s = s.replace('assets/css/portfolio-editorial.css', f'assets/css/portfolio-editorial.css?v={version}')
-          p.write_text(s, encoding='utf-8')
-
-          analytics_tag = f'<script src="assets/js/analytics.js?v={version}"></script>'
           for page in Path('_site').glob('*.html'):
               html = page.read_text(encoding='utf-8')
-              if 'assets/js/analytics.js' not in html:
-                  html = html.replace('</body>', analytics_tag + '\n</body>', 1)
-                  page.write_text(html, encoding='utf-8')
+              for asset in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/analytics.js'):
+                  html = html.replace(f'{asset}"', f'{asset}?v={version}"')
+              page.write_text(html, encoding='utf-8')
           PY
           touch _site/.nojekyll
 
