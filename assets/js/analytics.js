@@ -38,6 +38,8 @@
       track("project_open",{...params,project_name:"Casa GH"});
     }else if(href.includes("casa-baeza.html")){
       track("project_open",{...params,project_name:"Casa Baeza"});
+    }else if(href.includes("casa-olivo.html")){
+      track("project_open",{...params,project_name:"Casa Olivo"});
     }else if(/instagram\.com|facebook\.com|tiktok\.com/.test(href)){
       track("social_click",{...params,network:(href.match(/instagram|facebook|tiktok/)||["otra"])[0]});
     }else if(href.startsWith("tel:")){
@@ -66,5 +68,7 @@
     track("project_view",{project_name:"Casa GH"});
   }else if(path.endsWith("casa-baeza.html")){
     track("project_view",{project_name:"Casa Baeza"});
+  }else if(path.endsWith("casa-olivo.html")){
+    track("project_view",{project_name:"Casa Olivo"});
   }
 })();

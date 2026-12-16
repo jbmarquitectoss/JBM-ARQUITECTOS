@@ -21,7 +21,7 @@ El sitio es HTML/CSS/JS estático: **lo que está en el repositorio es lo que se
 
 Hasta diciembre de 2026 existían scripts en `tools/apply_*.py` que reescribían la portada al publicar (eliminaban y reemplazaban secciones). Se retiraron al consolidar el contenido final en los HTML; siguen en el historial de Git. **No reintroducir transformaciones del HTML en el workflow.** Si una sección cambia, se edita directamente en su archivo.
 
-Las partes comunes (encabezado, menú, pie, WhatsApp, barra móvil, visor) se repiten en `index.html`, `casa-gh.html` y `casa-baeza.html`: al cambiar una, cambiarla en las tres. `404.html` usa rutas absolutas (`/assets/...`) porque se sirve en cualquier URL.
+Las partes comunes (encabezado, menú, pie, WhatsApp, barra móvil, visor) se repiten en `index.html`, `casa-gh.html`, `casa-baeza.html` y `casa-olivo.html`: al cambiar una, cambiarla en todas. `404.html` usa rutas absolutas (`/assets/...`) porque se sirve en cualquier URL.
 
 ### Reproducir la compilación localmente (obligatorio antes de un PR)
 
@@ -71,7 +71,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 - **Composición:** retícula de 12 columnas, portada y páginas de proyecto en formato dividido (texto + foto vertical). **Todas las fotografías son verticales**: diseñar para formato vertical, nunca recortarlas a bandas horizontales.
 - **Móvil:** menú a pantalla completa con redes; barra inferior WhatsApp/Agendar cita (aparece al desplazarse); el botón flotante de WhatsApp es solo para escritorio.
 - Los colores están en variables CSS al inicio de `assets/css/site.css`.
-- **Parallax:** `assets/js/parallax.js` usa GSAP + ScrollTrigger (autoalojados en `assets/js/vendor/`, versión en el nombre del archivo; licencia estándar gratuita de GSAP). Las fotos se expanden con `clip-path` al entrar y se desplazan dentro de su marco. Es mejora progresiva: sin GSAP o con «reducir movimiento» activado, el sitio se ve completo y estático. Al actualizar GSAP, cambiar el nombre del archivo y las etiquetas `<script>` de las tres páginas. La escala final de cada foto debe ser ≥ 1 + 2 × desplazamiento para no mostrar bordes.
+- **Parallax:** `assets/js/parallax.js` usa GSAP + ScrollTrigger (autoalojados en `assets/js/vendor/`, versión en el nombre del archivo; licencia estándar gratuita de GSAP). Las fotos se expanden con `clip-path` al entrar y se desplazan dentro de su marco. Es mejora progresiva: sin GSAP o con «reducir movimiento» activado, el sitio se ve completo y estático. Al actualizar GSAP, cambiar el nombre del archivo y las etiquetas `<script>` de todas las páginas. La escala final de cada foto debe ser ≥ 1 + 2 × desplazamiento para no mostrar bordes.
 - **«Del trazo a la obra»** (`#trazo` en la portada): sección fija con ScrollTrigger donde un boceto SVG de CASA GH se dibuja, aparece una retícula de proyecto y la fotografía real se revela. El boceto es un **trazo interpretativo hecho sobre `facade.webp`** (coordenadas de la foto, viewBox 1152×2048), no un dibujo original del despacho; si el cliente entrega sus bocetos reales, sustituirlo. `.trace-canvas` conserva la proporción exacta de la foto para que dibujo y foto coincidan.
 
 ## Mapa del repositorio
@@ -79,7 +79,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | Ruta | Contenido |
 |---|---|
 | `index.html` | Portada: inicio, enfoque, portafolio, estudio, servicios (9 en 3 grupos), proceso, cita, contacto. |
-| `casa-gh.html`, `casa-baeza.html` | Páginas de proyecto con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
+| `casa-gh.html`, `casa-baeza.html`, `casa-olivo.html` | Páginas de proyecto (cadena «Siguiente proyecto»: GH → BAEZA → OLIVO → GH) con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
 | `404.html` | Página de error con rutas absolutas. |
 | `assets/css/site.css` | Hoja de estilos única, organizada por secciones numeradas. |
 | `assets/js/site.js` | Encabezado, menú, aparición, visor, formulario → WhatsApp. |
@@ -90,4 +90,4 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | `sitemap.xml`, `robots.txt`, `site.webmanifest` | SEO / PWA. |
 | `.github/workflows/publicar-sitio.yml` | Publicación a GitHub Pages. |
 
-Ramas remotas pendientes: `casa-olivo` y `casa-olivo-20261211` contienen recursos de **CASA OLIVO** en base64, incompletos (subida «2/10»). No publicar ese proyecto sin que el cliente entregue el material completo y los datos verificados.
+**CASA OLIVO** (diciembre de 2026): datos entregados por el cliente — Residencial CALTAMI, 2026, alcance del boceto a la obra; el nombre viene del olivo del acceso. No hay superficie ni municipio confirmados: no añadirlos sin que el cliente los proporcione. Las ramas remotas antiguas `casa-olivo` y `casa-olivo-20261211` (recursos en base64 incompletos) quedaron superadas por `casa-olivo.html` y `assets/images/casa-olivo-*.webp`.
