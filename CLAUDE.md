@@ -78,7 +78,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 
 | Ruta | Contenido |
 |---|---|
-| `index.html` | Portada: inicio, enfoque, portafolio, estudio, servicios (9 en 3 grupos), proceso, cita, contacto. |
+| `index.html` | Portada: inicio, enfoque, portafolio, estudio, servicios (9 en 3 grupos), proceso, cita, contacto. | La portada de CASA GH (tarjeta y página) es `casa-gh-07-escalera-perspectiva.webp`; `facade.webp` sigue en el recorrido y en «Del trazo a la obra». Alcance de CASA GH: proyecto ejecutivo, supervisión y ejecución de obra.
 | `casa-gh.html`, `casa-baeza.html`, `casa-olivo.html` | Páginas de proyecto (orden del portafolio: 01 OLIVO, 02 GH, 03 BAEZA; cadena «Siguiente proyecto»: OLIVO → GH → BAEZA → OLIVO) con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
 | `404.html` | Página de error con rutas absolutas. |
 | `assets/css/site.css` | Hoja de estilos única, organizada por secciones numeradas. |
@@ -90,4 +90,4 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | `sitemap.xml`, `robots.txt`, `site.webmanifest` | SEO / PWA. |
 | `.github/workflows/publicar-sitio.yml` | Publicación a GitHub Pages. |
 
-**CASA OLIVO** (diciembre de 2026): datos entregados por el cliente — Residencial CALTAMI, San José Iturbide; 2026; 174 m² de construcción en terreno de 8 × 17 m; alcance del boceto a la obra; el nombre viene del olivo del acceso. Las ramas remotas antiguas `casa-olivo` y `casa-olivo-20261211` (recursos en base64 incompletos) quedaron superadas por `casa-olivo.html` y `assets/images/casa-olivo-*.webp`.
+**CASA OLIVO** (diciembre de 2026): datos entregados por el cliente — Residencial CALTAMI, San José Iturbide; 2026; 174 m² de construcción en terreno de 8 × 17 m; alcance del boceto a la obra (diseño arquitectónico, proyecto ejecutivo, supervisión y ejecución de obra); el nombre viene del olivo del acceso. Las ramas remotas antiguas `casa-olivo` y `casa-olivo-20261211` (recursos en base64 incompletos) quedaron superadas por `casa-olivo.html` y `assets/images/casa-olivo-*.webp`.
