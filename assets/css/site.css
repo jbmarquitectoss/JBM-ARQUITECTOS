@@ -299,7 +299,8 @@ figure{margin:0}
 .trace-tag .t3{display:block}
 .gsap-on .trace{padding:0}
 .gsap-on .trace-pin{min-height:100svh;padding-top:calc(var(--header) + 1.5rem);padding-bottom:1.5rem}
-.gsap-on .trace-frame{width:auto;height:min(calc(100svh - var(--header) - 3rem),880px)}
+/* Ancho derivado de la altura disponible (proporción 1152/1500 = .768), sin rebasar la columna */
+.gsap-on .trace-frame{width:min(100%,calc(min(100svh - var(--header) - 3rem,880px) * .768));height:auto}
 .gsap-on .sketch-svg{display:block}
 .gsap-on .trace-steps li{opacity:.32}
 .gsap-on .trace-steps li.is-active{opacity:1}
