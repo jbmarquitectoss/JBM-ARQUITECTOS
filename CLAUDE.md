@@ -72,6 +72,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 - **Móvil:** menú a pantalla completa con redes; barra inferior WhatsApp/Agendar cita (aparece al desplazarse); el botón flotante de WhatsApp es solo para escritorio.
 - Los colores están en variables CSS al inicio de `assets/css/site.css`.
 - **Parallax:** `assets/js/parallax.js` usa GSAP + ScrollTrigger (autoalojados en `assets/js/vendor/`, versión en el nombre del archivo; licencia estándar gratuita de GSAP). Las fotos se expanden con `clip-path` al entrar y se desplazan dentro de su marco. Es mejora progresiva: sin GSAP o con «reducir movimiento» activado, el sitio se ve completo y estático. Al actualizar GSAP, cambiar el nombre del archivo y las etiquetas `<script>` de las tres páginas. La escala final de cada foto debe ser ≥ 1 + 2 × desplazamiento para no mostrar bordes.
+- **«Del trazo a la obra»** (`#trazo` en la portada): sección fija con ScrollTrigger donde un boceto SVG de CASA GH se dibuja, aparece una retícula de proyecto y la fotografía real se revela. El boceto es un **trazo interpretativo hecho sobre `facade.webp`** (coordenadas de la foto, viewBox 1152×2048), no un dibujo original del despacho; si el cliente entrega sus bocetos reales, sustituirlo. `.trace-canvas` conserva la proporción exacta de la foto para que dibujo y foto coincidan.
 
 ## Mapa del repositorio
 
