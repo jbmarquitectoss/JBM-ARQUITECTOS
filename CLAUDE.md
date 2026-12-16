@@ -90,4 +90,4 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | `sitemap.xml`, `robots.txt`, `site.webmanifest` | SEO / PWA. |
 | `.github/workflows/publicar-sitio.yml` | Publicación a GitHub Pages. |
 
-**CASA OLIVO** (diciembre de 2026): datos entregados por el cliente — Residencial CALTAMI, 2026, alcance del boceto a la obra; el nombre viene del olivo del acceso. No hay superficie ni municipio confirmados: no añadirlos sin que el cliente los proporcione. Las ramas remotas antiguas `casa-olivo` y `casa-olivo-20261211` (recursos en base64 incompletos) quedaron superadas por `casa-olivo.html` y `assets/images/casa-olivo-*.webp`.
+**CASA OLIVO** (diciembre de 2026): datos entregados por el cliente — Residencial CALTAMI, San José Iturbide; 2026; 174 m² de construcción en terreno de 8 × 17 m; alcance del boceto a la obra; el nombre viene del olivo del acceso. Las ramas remotas antiguas `casa-olivo` y `casa-olivo-20261211` (recursos en base64 incompletos) quedaron superadas por `casa-olivo.html` y `assets/images/casa-olivo-*.webp`.
