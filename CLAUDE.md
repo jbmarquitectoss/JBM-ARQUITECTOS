@@ -79,7 +79,7 @@ Despacho premium con imagen internacional: minimalismo arquitectónico, diseño 
 | Ruta | Contenido |
 |---|---|
 | `index.html` | Portada: inicio, enfoque, portafolio, estudio, servicios (9 en 3 grupos), proceso, cita, contacto. |
-| `casa-gh.html`, `casa-baeza.html`, `casa-olivo.html` | Páginas de proyecto (cadena «Siguiente proyecto»: GH → BAEZA → OLIVO → GH) con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
+| `casa-gh.html`, `casa-baeza.html`, `casa-olivo.html` | Páginas de proyecto (orden del portafolio: 01 OLIVO, 02 GH, 03 BAEZA; cadena «Siguiente proyecto»: OLIVO → GH → BAEZA → OLIVO) con galería y visor; JSON-LD `BreadcrumbList` + `CreativeWork`. |
 | `404.html` | Página de error con rutas absolutas. |
 | `assets/css/site.css` | Hoja de estilos única, organizada por secciones numeradas. |
 | `assets/js/site.js` | Encabezado, menú, aparición, visor, formulario → WhatsApp. |
